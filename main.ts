@@ -21,6 +21,12 @@ if (LINE.trim() !== LINE || LINE.includes("\n")) {
 if (LINE.split(/[.!?]/).filter((s) => s.trim().length > 0).length > 1) {
   throw new Error("Roast line must be a single sentence.");
 }
+if (LINE.includes("  ")) {
+  throw new Error("Gate 'no-double-spaces' failed: roast line contains a double space.");
+}
+if (!/[.!?]$/.test(LINE)) {
+  throw new Error("Gate 'terminal-punctuation' failed: roast line must end with . ! or ?");
+}
 
 const outDir =
   process.env.OUTPUT_PATH ??
